@@ -162,8 +162,7 @@ const ProjectCard = ({ project, onOpen, index }) => {
                 rotateY,
                 transformStyle: "preserve-3d",
             }}
-            className={`group relative bg-[#0a0a0f]/40 backdrop-blur-md border border-white/5 rounded-[2rem] overflow-hidden flex flex-col h-full cursor-pointer transition-all duration-500 hover:border-primary/30 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] ${project.gridSpan}`}
-            onClick={onOpen}
+            className={`group relative bg-[#0a0a0f]/40 backdrop-blur-md border border-white/5 rounded-[2rem] overflow-hidden flex flex-col h-full transition-all duration-500 hover:border-primary/30 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] ${project.gridSpan}`}
         >
             {/* Project Number Background */}
             <span className="absolute top-4 right-8 text-7xl font-black text-white/[0.03] select-none group-hover:text-primary/[0.05] transition-colors duration-500">
@@ -209,13 +208,12 @@ const ProjectCard = ({ project, onOpen, index }) => {
                 </div>
 
                 {/* Hover Action Overlay (Icon-Only Square Design) */}
-                <div className="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-row items-center justify-center gap-8 px-4">
+                <div className="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-row items-center justify-center gap-8 px-4 pointer-events-auto">
                     <MagneticButton>
                         <a
                             href={project.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
                             className="w-24 h-24 flex items-center justify-center bg-[#0a0a0f]/80 border-4 border-primary/40 rounded-[2.5rem] text-white scale-75 group-hover:scale-100 transition-all duration-500 hover:border-primary hover:bg-[#0a0a0f] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] shadow-2xl relative overflow-hidden group/btn"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover/btn:animate-shimmer" />
@@ -230,7 +228,6 @@ const ProjectCard = ({ project, onOpen, index }) => {
                             href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
                             className="w-24 h-24 flex items-center justify-center bg-[#0a0a0f]/80 border-4 border-primary/40 rounded-[2.5rem] text-white scale-75 group-hover:scale-100 transition-all duration-500 hover:border-primary hover:bg-[#0a0a0f] hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] shadow-2xl relative overflow-hidden group/btn"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover/btn:animate-shimmer" />
@@ -253,7 +250,10 @@ const ProjectCard = ({ project, onOpen, index }) => {
 
                 {/* View Details Button */}
                 <div className="mt-auto pt-6">
-                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary group-hover:gap-4 transition-all duration-300">
+                    <div
+                        onClick={onOpen}
+                        className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary group-hover:gap-4 transition-all duration-300 cursor-pointer hover:text-white"
+                    >
                         EXPLORE PROJECT <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                     </div>
                 </div>

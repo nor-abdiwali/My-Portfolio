@@ -144,24 +144,70 @@ const Header = () => {
             </motion.div>
 
             {/* Mobile Menu Dropdown */}
+            {/* Mobile Menu Overlay */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="lg:hidden fixed top-24 left-4 right-4 bg-secondary/95 backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl pointer-events-auto"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[100] lg:hidden bg-[#0a0a0f]/95 backdrop-blur-3xl flex flex-col justify-center items-center pointer-events-auto"
                     >
-                        <motion.ul className="flex flex-col p-4 space-y-1">
+                        {/* Close Button */}
+                        <button
+                            onClick={closeMenu}
+                            className="absolute top-8 right-8 p-2 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-all border border-transparent hover:border-white/10"
+                        >
+                            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+
+                        <motion.ul
+                            className="flex flex-col items-center gap-8"
+                            style={{ perspective: "1000px" }}
+                            initial="closed"
+                            animate="open"
+                            exit="closed"
+                            variants={{
+                                open: {
+                                    opacity: 1,
+                                    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+                                },
+                                closed: {
+                                    opacity: 0,
+                                    transition: { staggerChildren: 0.05, staggerDirection: -1 }
+                                }
+                            }}
+                        >
                             {navItems.map((item) => (
-                                <motion.li key={item.name}>
+                                <motion.li
+                                    key={item.name}
+                                    variants={{
+                                        open: {
+                                            opacity: 1,
+                                            y: 0,
+                                            rotateX: 0,
+                                            scale: 1,
+                                            filter: "blur(0px)",
+                                            transition: { type: "spring", stiffness: 200, damping: 20 }
+                                        },
+                                        closed: {
+                                            opacity: 0,
+                                            y: -100, // Increased fall distance
+                                            rotateX: -45, // More dramatic tilt
+                                            scale: 0.8,
+                                            filter: "blur(10px)",
+                                            transition: { type: "spring", stiffness: 300, damping: 30 }
+                                        }
+                                    }}
+                                    style={{ transformStyle: "preserve-3d" }}
+                                >
                                     <Link
                                         to={item.to}
                                         smooth={true}
                                         duration={500}
                                         offset={-80}
                                         onClick={closeMenu}
-                                        className="block px-6 py-4 rounded-2xl text-sm font-black uppercase tracking-widest text-slate-400 hover:bg-primary/20 hover:text-white transition-all cursor-pointer border border-transparent hover:border-primary/20"
+                                        className="text-4xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50 hover:to-primary transition-all duration-500 cursor-pointer block"
                                     >
                                         {item.name}
                                     </Link>
