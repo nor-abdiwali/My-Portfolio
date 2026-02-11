@@ -41,10 +41,10 @@ const Testimonials = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
             >
-                <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4">
-                    Testimonials
+                <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4">
+                    Client <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Testimonials</span>
                 </h2>
-                <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-8"></div>
+                <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-8"></div>
                 <p className="text-slate-400 mb-16 max-w-2xl mx-auto text-lg">
                     Hear from the people who have trusted me with their digital vision.
                 </p>

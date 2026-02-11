@@ -12,10 +12,10 @@ const About = () => {
                 viewport={{ once: true }}
                 className="text-center mb-16"
             >
-                <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4">
-                    About Me
+                <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4">
+                    About <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Me</span>
                 </h2>
-                <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+                <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
             </motion.div>
 
             <div className="flex flex-col md:flex-row items-center gap-16">
@@ -35,7 +35,7 @@ const About = () => {
                         >
                             <img
                                 src="/profile.jpg"
-                                alt="NOOR"
+                                alt="About NOOR"
                                 className="relative w-full aspect-square object-cover rounded-2xl border-2 border-slate-700/50 shadow-2xl group-hover:border-primary/50 transition-all duration-500"
                             />
                         </motion.div>
@@ -44,8 +44,8 @@ const About = () => {
                             whileHover={{ scale: 1.1, y: -8, transition: { duration: 0.3 } }}
                             className="absolute -bottom-6 -right-6 bg-secondary border border-slate-700 p-6 rounded-2xl shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-emerald-400/80 hover:bg-emerald-400/5 hover:shadow-emerald-500/20 group cursor-pointer"
                         >
-                            <span className="block text-3xl font-black text-primary group-hover:scale-110 transition-transform">2+</span>
-                            <span className="text-xs text-slate-400 uppercase tracking-widest font-bold">Years Experience</span>
+                            <span className="block text-3xl font-black text-primary group-hover:scale-110 transition-transform">1+</span>
+                            <span className="text-xs text-slate-400 uppercase tracking-widest font-bold">Year Experience</span>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -59,7 +59,7 @@ const About = () => {
                     className="w-full md:w-2/3 space-y-8"
                 >
                     <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-                        I'm a <span className="text-primary">Full Stack Developer</span> Based in Somalia.
+                        I'm a <span className="text-primary">Full Stack Developer</span>.
                     </h3>
                     <p className="text-lg text-slate-400 leading-relaxed">
                         I specialize in building high-performance, visually stunning web applications. With a focus on modern architectures and user experience, I bridge the gap between complex backend logic and intuitive frontend interfaces.
@@ -71,7 +71,7 @@ const About = () => {
                     <div className="pt-6">
                         <h4 className="text-xl font-bold text-white mb-6 uppercase tracking-wider">My Technical Skills</h4>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Tailwind CSS', 'TypeScript', 'Git/GitHub', 'REST APIs'].map((skill, idx) => (
+                            {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Git/GitHub'].map((skill, idx) => (
                                 <div key={idx} className="bg-secondary/40 border border-slate-800 p-3 rounded-xl text-slate-300 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-emerald-400/80 hover:text-white hover:bg-emerald-400/5 hover:shadow-emerald-500/10 text-center">
                                     {skill}
                                 </div>

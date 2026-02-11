@@ -108,10 +108,10 @@ const Contact = () => {
                 viewport={{ once: true }}
                 className="text-center mb-16"
             >
-                <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4">
-                    Contact Me
+                <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4">
+                    Contact <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Me</span>
                 </h2>
-                <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+                <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-16 w-full">
