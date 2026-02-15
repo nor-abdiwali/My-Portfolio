@@ -320,6 +320,42 @@ const Projects = () => {
             link: 'https://guess-my-number-dun.vercel.app',
             github: 'https://github.com/nor-abdiwali',
             image: "/guess-my-number.png",
+        },
+        {
+            title: 'Roll Dice',
+            description: 'An interactive dice rolling game featuring dynamic animations, real-time score tracking, and competitive two-player gameplay.',
+            longDescription: 'Roll Dice is a premium interactive gaming experience built with vanilla JavaScript. It features smooth animations, real-time score management, and an elegant UI that brings the classic dice game to life with modern web technologies.',
+            features: [
+                'Real-Time Score Tracking',
+                'Smooth Dice Roll Animations',
+                'Two-Player Competitive Mode',
+                'Responsive Game Controls'
+            ],
+            techDetails: 'Built with pure HTML5, CSS3, and JavaScript, showcasing advanced DOM manipulation and event handling. Features custom CSS animations for dice rolls and a clean, minimalist design optimized for all screen sizes.',
+            tags: ['HTML', 'CSS', 'JavaScript'],
+            category: 'Logic',
+            gridSpan: 'md:col-span-2 lg:col-span-2',
+            link: 'https://ludo-game-orcin.vercel.app/',
+            github: 'https://github.com/nor-abdiwali',
+            image: "/roll-dice.png",
+        },
+        {
+            title: 'Restaurant',
+            description: 'A modern restaurant website featuring elegant design, interactive menu displays, and seamless user experience for dining discovery.',
+            longDescription: 'Restaurant is a sophisticated dining platform that showcases culinary excellence through stunning visuals and intuitive navigation. Built with a focus on premium aesthetics and user engagement, it delivers an immersive digital dining experience.',
+            features: [
+                'Interactive Menu Showcase',
+                'High-Resolution Food Photography',
+                'Responsive Mobile-First Design',
+                'Smooth Scroll Navigation'
+            ],
+            techDetails: 'Crafted using semantic HTML5, advanced CSS3 with Flexbox and Grid layouts, and vanilla JavaScript for interactive elements. Optimized for performance with lazy-loaded images and smooth transitions.',
+            tags: ['HTML', 'CSS', 'JavaScript'],
+            category: 'Design',
+            gridSpan: 'md:col-span-3 lg:col-span-3',
+            link: 'https://restuarant-eight.vercel.app/',
+            github: 'https://github.com/nor-abdiwali',
+            image: "/restaurant.png",
         }
     ];
 
