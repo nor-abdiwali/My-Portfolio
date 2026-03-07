@@ -23,7 +23,7 @@ const Home = () => {
 
     React.useEffect(() => {
         import('axios').then(axios => {
-            axios.default.get('http://localhost:5000/api/home')
+            axios.default.get('https://portfolio-db-nu.vercel.app/api/home')
                 .then(res => {
                     if (res.data && Object.keys(res.data).length > 0) {
                         setHomeData({

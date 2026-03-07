@@ -12,7 +12,7 @@ const AboutSettings = () => {
 
     const fetchAbout = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/about');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/about');
             if (res.data && Object.keys(res.data).length > 0) {
                 setFormData({
                     description: res.data.description || '',
@@ -48,7 +48,7 @@ const AboutSettings = () => {
         if (formData.image) data.append('image', formData.image);
 
         try {
-            const res = await axios.post('http://localhost:5000/api/about', data, { headers: { 'Content-Type': 'multipart/form-data' } });
+            const res = await axios.post('https://portfolio-db-nu.vercel.app/api/about', data, { headers: { 'Content-Type': 'multipart/form-data' } });
             setCurrentImage(res.data.imageUrl);
             alert('About settings saved and updated successfully!');
         } catch (error) {
@@ -62,7 +62,7 @@ const AboutSettings = () => {
     const handleDelete = async () => {
         if (window.confirm('Are you sure you want to clear the About settings? This will delete the data and image.')) {
             try {
-                await axios.delete('http://localhost:5000/api/about');
+                await axios.delete('https://portfolio-db-nu.vercel.app/api/about');
                 alert('About settings cleared!');
                 fetchAbout();
             } catch (error) {

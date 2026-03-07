@@ -14,7 +14,7 @@ const About = () => {
 
     useEffect(() => {
         // Fetch About content
-        axios.get('http://localhost:5000/api/about')
+        axios.get('https://portfolio-db-nu.vercel.app/api/about')
             .then(res => {
                 if (res.data && Object.keys(res.data).length > 0) {
                     setAboutData({
@@ -26,7 +26,7 @@ const About = () => {
             .catch(err => console.error(err));
 
         // Fetch Stats from Home (since we moved them there)
-        axios.get('http://localhost:5000/api/home')
+        axios.get('https://portfolio-db-nu.vercel.app/api/home')
             .then(res => {
                 if (res.data && Object.keys(res.data).length > 0) {
                     setStats({

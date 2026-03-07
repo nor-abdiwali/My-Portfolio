@@ -27,7 +27,7 @@ const Testimonials = () => {
     ]);
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/testimonials')
+        axios.get('https://portfolio-db-nu.vercel.app/api/testimonials')
             .then(res => {
                 if (res.data && res.data.length > 0) {
                     setReviews(res.data.map(item => ({

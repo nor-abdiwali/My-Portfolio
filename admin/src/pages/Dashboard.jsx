@@ -97,7 +97,7 @@ const Dashboard = () => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/stats')
+        axios.get('https://portfolio-db-nu.vercel.app/api/stats')
             .then(res => setStats(res.data))
             .catch(() => setError('Failed to load stats — make sure the backend is running.'));
     }, []);

@@ -18,7 +18,7 @@ const Testimonials = () => {
 
     const fetchTestimonials = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/testimonials');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/testimonials');
             setTestimonials(res.data);
             setLoading(false);
         } catch (error) {
@@ -62,10 +62,10 @@ const Testimonials = () => {
 
         try {
             if (isEditing) {
-                await axios.patch(`http://localhost:5000/api/testimonials/${editId}`, data, { headers: { 'Content-Type': 'multipart/form-data' } });
+                await axios.patch(`https://portfolio-db-nu.vercel.app/api/testimonials/${editId}`, data, { headers: { 'Content-Type': 'multipart/form-data' } });
                 alert('Testimonial updated successfully!');
             } else {
-                await axios.post('http://localhost:5000/api/testimonials', data, { headers: { 'Content-Type': 'multipart/form-data' } });
+                await axios.post('https://portfolio-db-nu.vercel.app/api/testimonials', data, { headers: { 'Content-Type': 'multipart/form-data' } });
                 alert('Testimonial added successfully!');
             }
             setShowModal(false);
@@ -84,7 +84,7 @@ const Testimonials = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this testimonial?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/testimonials/${id}`);
+                await axios.delete(`https://portfolio-db-nu.vercel.app/api/testimonials/${id}`);
                 fetchTestimonials();
             } catch (error) {
                 console.error('Error deleting testimonial:', error);

@@ -89,7 +89,7 @@ const Contact = () => {
     });
 
     React.useEffect(() => {
-        axios.get('http://localhost:5000/api/contact')
+        axios.get('https://portfolio-db-nu.vercel.app/api/contact')
             .then(res => {
                 if (res.data && Object.keys(res.data).length > 0) {
                     setContactInfo({
@@ -115,7 +115,7 @@ const Contact = () => {
         }
 
         try {
-            await axios.post('http://localhost:5000/api/messages', formData);
+            await axios.post('https://portfolio-db-nu.vercel.app/api/messages', formData);
             setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
             triggerConfetti();
             setFormData({ name: '', email: '', message: '' });

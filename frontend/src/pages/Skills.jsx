@@ -64,7 +64,7 @@ const Skills = () => {
     ]);
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/skills')
+        axios.get('https://portfolio-db-nu.vercel.app/api/skills')
             .then(res => {
                 if (res.data && res.data.length > 0) {
                     const updatedFrontend = [];

@@ -16,7 +16,7 @@ const Skills = () => {
 
     const fetchSkills = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/skills');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/skills');
             setSkills(res.data);
             setLoading(false);
         } catch (error) {
@@ -48,10 +48,10 @@ const Skills = () => {
         e.preventDefault();
         try {
             if (isEditing) {
-                await axios.patch(`http://localhost:5000/api/skills/${editId}`, formData);
+                await axios.patch(`https://portfolio-db-nu.vercel.app/api/skills/${editId}`, formData);
                 alert('Skill updated successfully!');
             } else {
-                await axios.post('http://localhost:5000/api/skills', formData);
+                await axios.post('https://portfolio-db-nu.vercel.app/api/skills', formData);
                 alert('Skill added successfully!');
             }
             setShowModal(false);
@@ -68,7 +68,7 @@ const Skills = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this skill?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/skills/${id}`);
+                await axios.delete(`https://portfolio-db-nu.vercel.app/api/skills/${id}`);
                 fetchSkills();
             } catch (error) {
                 console.error('Error deleting skill:', error);

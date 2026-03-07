@@ -21,7 +21,7 @@ const Projects = () => {
 
     const fetchProjects = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/projects');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/projects');
             setProjects(res.data);
             setLoading(false);
         } catch (error) {
@@ -65,14 +65,14 @@ const Projects = () => {
         try {
             if (isEditing) {
                 console.log(`Patching project ${editId} at localhost:5000...`);
-                const response = await axios.patch(`http://localhost:5000/api/projects/${editId}`, data, {
+                const response = await axios.patch(`https://portfolio-db-nu.vercel.app/api/projects/${editId}`, data, {
                     headers: { 'Content-Type': 'multipart/form-data' }
                 });
                 console.log("Update response:", response.data);
                 alert('Project updated successfully!');
             } else {
                 console.log("Creating new project at localhost:5000...");
-                await axios.post('http://localhost:5000/api/projects', data, {
+                await axios.post('https://portfolio-db-nu.vercel.app/api/projects', data, {
                     headers: { 'Content-Type': 'multipart/form-data' }
                 });
                 alert('Project created successfully!');
@@ -115,7 +115,7 @@ const Projects = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this project?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/projects/${id}`);
+                await axios.delete(`https://portfolio-db-nu.vercel.app/api/projects/${id}`);
                 fetchProjects();
             } catch (error) {
                 console.error('Error deleting project:', error);

@@ -12,7 +12,7 @@ const ContactSettings = () => {
 
     const fetchContact = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/contact');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/contact');
             if (res.data && Object.keys(res.data).length > 0) {
                 setFormData({
                     email: res.data.email || '',
@@ -39,7 +39,7 @@ const ContactSettings = () => {
         e.preventDefault();
         setSaving(true);
         try {
-            await axios.post('http://localhost:5000/api/contact', formData);
+            await axios.post('https://portfolio-db-nu.vercel.app/api/contact', formData);
             alert('Contact settings updated successfully!');
         } catch (error) {
             console.error('Error saving contact data:', error);
@@ -52,7 +52,7 @@ const ContactSettings = () => {
     const handleDelete = async () => {
         if (window.confirm('Are you sure you want to clear the Contact settings?')) {
             try {
-                await axios.delete('http://localhost:5000/api/contact');
+                await axios.delete('https://portfolio-db-nu.vercel.app/api/contact');
                 alert('Contact settings cleared!');
                 fetchContact();
             } catch (error) {

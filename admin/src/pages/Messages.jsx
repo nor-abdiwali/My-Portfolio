@@ -7,7 +7,7 @@ const Messages = () => {
 
     const fetchMessages = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/messages');
+            const res = await axios.get('https://portfolio-db-nu.vercel.app/api/messages');
             setMessages(res.data);
             setLoading(false);
         } catch (error) {
@@ -23,7 +23,7 @@ const Messages = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this message?')) {
             try {
-                await axios.delete(`http://localhost:5000/api/messages/${id}`);
+                await axios.delete(`https://portfolio-db-nu.vercel.app/api/messages/${id}`);
                 fetchMessages();
             } catch (error) {
                 console.error('Error deleting message:', error);
