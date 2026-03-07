@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import axios from 'axios';
 
 const Testimonials = () => {
-    const [activeIndex, setActiveIndex] = React.useState(0);
+    const [activeIndex, setActiveIndex] = useState(0);
 
-    const reviews = [
+    const [reviews, setReviews] = useState([
         {
             name: "Ibrahim Mahad",
             role: "Entrepreneur",
@@ -23,15 +24,31 @@ const Testimonials = () => {
             text: "One of the best developers I've collaborated with. The attention to detail in the UI/UX is impressive. A true professional.",
             avatar: "/abdishakur.jpg"
         }
-    ];
+    ]);
+
+    useEffect(() => {
+        axios.get('http://localhost:5000/api/testimonials')
+            .then(res => {
+                if (res.data && res.data.length > 0) {
+                    setReviews(res.data.map(item => ({
+                        name: item.name,
+                        role: item.role,
+                        text: item.text,
+                        avatar: item.imageUrl || '/profile.jpg'
+                    })));
+                }
+            })
+            .catch(err => console.error(err));
+    }, []);
 
     const next = () => setActiveIndex((prev) => (prev + 1) % reviews.length);
     const prev = () => setActiveIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
 
-    React.useEffect(() => {
+    useEffect(() => {
+        if (reviews.length === 0) return;
         const timer = setInterval(next, 5000);
         return () => clearInterval(timer);
-    }, []);
+    }, [reviews.length]);
 
     return (
         <section className="py-24 px-6 max-w-7xl mx-auto text-center relative overflow-hidden">

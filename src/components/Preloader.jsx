@@ -36,14 +36,16 @@ const Preloader = () => {
                             <span className="text-primary">.</span>
                         </motion.h1>
 
-                        {/* Animated Loading Bar Container */}
-                        <div className="w-48 h-1 bg-slate-800 rounded-full overflow-hidden relative">
-                            <motion.div
-                                initial={{ width: "0%" }}
-                                animate={{ width: "100%" }}
-                                transition={{ duration: 2, ease: "easeInOut" }}
-                                className="h-full bg-primary shadow-[0_0_15px_rgba(16,185,129,0.5)]"
-                            />
+                        {/* Reduced Loading indicator */}
+                        <div className="flex gap-1 mt-4">
+                            {[0, 1, 2].map((i) => (
+                                <motion.div
+                                    key={i}
+                                    animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
+                                    transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                                    className="w-2 h-2 bg-primary rounded-full"
+                                />
+                            ))}
                         </div>
 
                         {/* Status Text Roles */}

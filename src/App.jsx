@@ -17,7 +17,7 @@ import { motion } from 'framer-motion';
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-dark text-slate-300 font-sans selection:bg-accent selection:text-black scroll-smooth">
+    <div className="flex flex-col min-h-screen bg-dark text-slate-300 font-sans selection:bg-accent selection:text-black scroll-smooth overflow-x-hidden">
       <Preloader />
       <InteractiveGrid />
       <ScrollToTop />

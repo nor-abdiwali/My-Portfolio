@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { motion, AnimatePresence, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import MagneticButton from '../components/MagneticButton';
 
@@ -178,7 +179,7 @@ const ProjectCard = ({ project, onOpen, index }) => {
             />
 
             {/* Image Section */}
-            <div className="relative h-64 lg:h-80 overflow-hidden m-4 rounded-[1.5rem]">
+            <div className="relative h-48 lg:h-52 overflow-hidden m-4 rounded-[1.5rem]">
                 <img
                     src={project.image}
                     alt={project.title}
@@ -265,103 +266,44 @@ const ProjectCard = ({ project, onOpen, index }) => {
 const Projects = () => {
     const [filter, setFilter] = useState('All');
     const [selectedProject, setSelectedProject] = useState(null);
+    const [projectList, setProjectList] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const projectList = [
-        {
-            title: 'Internet Pay',
-            description: 'A comprehensive digital payment platform designed for effortless bill management and secure transactions.',
-            longDescription: 'Internet Pay is a next-generation fintech solution designed to streamline digital transactions. Built with a focus on institutional-grade security and elite user experience, it features real-time billing updates, military-grade encrypted payment gateways, and a responsive dashboard for comprehensive financial oversight.',
-            features: [
-                'Real-time Multi-Bill Tracking',
-                'AES-256 Encrypted Payment Gateways',
-                'Advanced Transaction Analytics',
-                'Precision Invoice Automation'
-            ],
-            techDetails: 'Architected using React.js and Tailwind CSS for a high-performance frontend. Leveraging React Hooks for state synchronization and React Router for fluid, SPA navigation. The system is designed for high-concurrency environments.',
-            tags: ['React', 'Tailwind CSS'],
-            category: 'Web',
-            gridSpan: 'md:col-span-4 lg:col-span-4',
-            link: 'https://internet-pay.vercel.app',
-            github: 'https://github.com/nor-abdiwali',
-            image: "/internet-pay.png",
-        },
-        {
-            title: 'Local Travel',
-            description: 'Your ultimate travel companion. Explore destinations, plan itineraries, and discover new adventures seamlessly.',
-            longDescription: 'Local Travel is an immersive travel discovery platform that connects modern explorers with hidden gems and bespoke local experiences. It leverages high-performance rendering and a minimal UI to provide a frictionless itinerary planning environment for high-end travelers.',
-            features: [
-                'Dynamic Geospatial Mapping',
-                'AI-Driven Itinerary Optimization',
-                '4K Resolution Image Assets',
-                'Bespoke Adventure Curation'
-            ],
-            techDetails: 'Developed with a focus on progressive web performance using HTML5/CSS3 and advanced JavaScript. Implementation utilizes CSS Grid for complex fluid layouts and optimized image delivery pipelines.',
-            tags: ['HTML', 'CSS'],
-            category: 'Design',
-            gridSpan: 'md:col-span-2 lg:col-span-2',
-            link: 'https://travel-buddy-swart-one.vercel.app',
-            github: 'https://github.com/nor-abdiwali',
-            image: "/local-travel.png",
-        },
-        {
-            title: 'Guess My Number',
-            description: 'An interactive logic game that challenges users to guess the hidden number with real-time feedback and score tracking.',
-            longDescription: 'Guess My Number is a sophisticated logic-based interactive platform that demonstrates professional-grade state management and low-latency interactive feedback loops. It features a polished "Neo-Dark" aesthetic with dynamic cross-session score tracking.',
-            features: [
-                'Micro-Interaction Feedback Engine',
-                'Persistent Session Management',
-                'Adaptive Difficulty Scaling',
-                'Premium Haptic-Inspired UI'
-            ],
-            techDetails: 'Pure JavaScript implementation showcasing complex algorithmic game logic and DOM synchronization. Styled with customized CSS3 variables for a high-end, responsive dark-mode gaming aesthetic.',
-            tags: ['HTML', 'CSS', 'JavaScript'],
-            category: 'Logic',
-            gridSpan: 'md:col-span-3 lg:col-span-3',
-            link: 'https://guess-my-number-dun.vercel.app',
-            github: 'https://github.com/nor-abdiwali',
-            image: "/guess-my-number.png",
-        },
-        {
-            title: 'Roll Dice',
-            description: 'An interactive dice rolling game featuring dynamic animations, real-time score tracking, and competitive two-player gameplay.',
-            longDescription: 'Roll Dice is a premium interactive gaming experience built with vanilla JavaScript. It features smooth animations, real-time score management, and an elegant UI that brings the classic dice game to life with modern web technologies.',
-            features: [
-                'Real-Time Score Tracking',
-                'Smooth Dice Roll Animations',
-                'Two-Player Competitive Mode',
-                'Responsive Game Controls'
-            ],
-            techDetails: 'Built with pure HTML5, CSS3, and JavaScript, showcasing advanced DOM manipulation and event handling. Features custom CSS animations for dice rolls and a clean, minimalist design optimized for all screen sizes.',
-            tags: ['HTML', 'CSS', 'JavaScript'],
-            category: 'Logic',
-            gridSpan: 'md:col-span-2 lg:col-span-2',
-            link: 'https://ludo-game-orcin.vercel.app/',
-            github: 'https://github.com/nor-abdiwali',
-            image: "/roll-dice.png",
-        },
-        {
-            title: 'Restaurant',
-            description: 'A modern restaurant website featuring elegant design, interactive menu displays, and seamless user experience for dining discovery.',
-            longDescription: 'Restaurant is a sophisticated dining platform that showcases culinary excellence through stunning visuals and intuitive navigation. Built with a focus on premium aesthetics and user engagement, it delivers an immersive digital dining experience.',
-            features: [
-                'Interactive Menu Showcase',
-                'High-Resolution Food Photography',
-                'Responsive Mobile-First Design',
-                'Smooth Scroll Navigation'
-            ],
-            techDetails: 'Crafted using semantic HTML5, advanced CSS3 with Flexbox and Grid layouts, and vanilla JavaScript for interactive elements. Optimized for performance with lazy-loaded images and smooth transitions.',
-            tags: ['HTML', 'CSS', 'JavaScript'],
-            category: 'Design',
-            gridSpan: 'md:col-span-3 lg:col-span-3',
-            link: 'https://restuarant-eight.vercel.app/',
-            github: 'https://github.com/nor-abdiwali',
-            image: "/restaurant.png",
-        }
-    ];
 
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const res = await axios.get('http://localhost:5000/api/projects');
+                const apiProjects = res.data.map((p, index) => ({
+                    title: p.title,
+                    description: p.description,
+                    longDescription: p.description,
+                    features: p.technologies && p.technologies.length ? p.technologies : ['Web Development', 'Responsive Design'],
+                    techDetails: p.description || 'Modern tech stack architecture.',
+                    tags: p.technologies && p.technologies.length ? p.technologies : ['Web', 'App'],
+                    category: p.category || 'Web',
+                    gridSpan: 'md:col-span-3 lg:col-span-3',
+                    link: p.projectLink || '#',
+                    github: p.githubLink || '#',
+                    image: p.imageUrl,
+                    _id: p._id
+                }));
+                setProjectList(apiProjects);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+                setLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
     const filteredProjects = filter === 'All'
         ? projectList
         : projectList.filter(p => p.category === filter);
+
+    if (loading) {
+        return <div className="py-24 px-6 max-w-7xl mx-auto text-center text-white">Loading projects...</div>;
+    }
 
     const categories = ['All', 'Web', 'Design', 'Logic'];
 
@@ -407,12 +349,12 @@ const Projects = () => {
             {/* Bento Grid Layout */}
             <motion.div
                 layout
-                className="grid grid-cols-1 md:grid-cols-6 gap-6 min-h-[800px]"
+                className="grid grid-cols-1 md:grid-cols-6 gap-6"
             >
                 <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project, index) => (
                         <ProjectCard
-                            key={project.title}
+                            key={project._id}
                             project={project}
                             index={index}
                             onOpen={() => setSelectedProject(project)}

@@ -1,7 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import axios from 'axios';
 
 const About = () => {
+    const [aboutData, setAboutData] = useState({
+        description: 'I specialize in building high-performance, visually stunning web applications. With a focus on modern architectures and user experience, I bridge the gap between complex backend logic and intuitive frontend interfaces.\n\nMy mission is to deliver clean, scalable code that solves real-world problems. Whether it\'s a sleek startup landing page or a complex enterprise dashboard, I bring precision and creativity to every line of code.',
+        imageUrl: '/profile.jpg'
+    });
+    const [stats, setStats] = useState({
+        experienceYears: 1,
+        completedProjects: 20
+    });
+
+    useEffect(() => {
+        // Fetch About content
+        axios.get('http://localhost:5000/api/about')
+            .then(res => {
+                if (res.data && Object.keys(res.data).length > 0) {
+                    setAboutData({
+                        description: res.data.description || aboutData.description,
+                        imageUrl: res.data.imageUrl || aboutData.imageUrl
+                    });
+                }
+            })
+            .catch(err => console.error(err));
+
+        // Fetch Stats from Home (since we moved them there)
+        axios.get('http://localhost:5000/api/home')
+            .then(res => {
+                if (res.data && Object.keys(res.data).length > 0) {
+                    setStats({
+                        experienceYears: res.data.experienceYears !== undefined ? res.data.experienceYears : 1,
+                        completedProjects: res.data.completedProjects !== undefined ? res.data.completedProjects : 20
+                    });
+                }
+            })
+            .catch(err => console.error(err));
+    }, []);
+
     return (
         <section className="py-24 px-6 max-w-7xl mx-auto flex flex-col items-center">
             {/* Centered Heading */}
@@ -34,8 +70,8 @@ const About = () => {
                             className="relative"
                         >
                             <img
-                                src="/profile.jpg"
-                                alt="About NOOR"
+                                src={aboutData.imageUrl}
+                                alt="About"
                                 className="relative w-full aspect-square object-cover rounded-2xl border-2 border-slate-700/50 shadow-2xl group-hover:border-primary/50 transition-all duration-500"
                             />
                         </motion.div>
@@ -44,8 +80,8 @@ const About = () => {
                             whileHover={{ scale: 1.1, y: -8, transition: { duration: 0.3 } }}
                             className="absolute -bottom-6 -right-6 bg-secondary border border-slate-700 p-6 rounded-2xl shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-emerald-400/80 hover:bg-emerald-400/5 hover:shadow-emerald-500/20 group cursor-pointer"
                         >
-                            <span className="block text-3xl font-black text-primary group-hover:scale-110 transition-transform">1+</span>
-                            <span className="text-xs text-slate-400 uppercase tracking-widest font-bold">Year Experience</span>
+                            <span className="block text-3xl font-black text-primary group-hover:scale-110 transition-transform">{stats.experienceYears}+</span>
+                            <span className="text-xs text-slate-400 uppercase tracking-widest font-bold">Years Experience</span>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -61,11 +97,8 @@ const About = () => {
                     <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
                         I'm a <span className="text-primary">Full Stack Developer</span>.
                     </h3>
-                    <p className="text-lg text-slate-400 leading-relaxed">
-                        I specialize in building high-performance, visually stunning web applications. With a focus on modern architectures and user experience, I bridge the gap between complex backend logic and intuitive frontend interfaces.
-                    </p>
-                    <p className="text-lg text-slate-400 leading-relaxed">
-                        My mission is to deliver clean, scalable code that solves real-world problems. Whether it's a sleek startup landing page or a complex enterprise dashboard, I bring precision and creativity to every line of code.
+                    <p className="text-lg text-slate-400 leading-relaxed whitespace-pre-wrap">
+                        {aboutData.description}
                     </p>
 
                     <div className="pt-6">

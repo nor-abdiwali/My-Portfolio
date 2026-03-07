@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import MagneticButton from '../components/MagneticButton';
+import axios from 'axios';
 
 // Simple confetti function
 const triggerConfetti = () => {
@@ -81,21 +82,47 @@ const Contact = () => {
         message: ''
     });
     const [status, setStatus] = useState({ type: '', message: '' });
+    const [contactInfo, setContactInfo] = useState({
+        email: 'nnuurcabdiwali@gmail.com',
+        phone: '+252 61 705 5988',
+        location: 'Mogadishu, Somalia'
+    });
+
+    React.useEffect(() => {
+        axios.get('http://localhost:5000/api/contact')
+            .then(res => {
+                if (res.data && Object.keys(res.data).length > 0) {
+                    setContactInfo({
+                        email: res.data.email || 'nnuurcabdiwali@gmail.com',
+                        phone: res.data.phone || '+252 61 705 5988',
+                        location: res.data.location || 'Mogadishu, Somalia'
+                    });
+                }
+            })
+            .catch(err => console.error(err));
+    }, []);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
         if (status.message) setStatus({ type: '', message: '' });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!formData.name || !formData.email || !formData.message) {
             setStatus({ type: 'error', message: 'Please fill in all fields to proceed.' });
             return;
         }
-        setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
-        triggerConfetti();
-        setFormData({ name: '', email: '', message: '' });
+
+        try {
+            await axios.post('http://localhost:5000/api/messages', formData);
+            setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
+            triggerConfetti();
+            setFormData({ name: '', email: '', message: '' });
+        } catch (error) {
+            console.error('Error submitting message:', error);
+            setStatus({ type: 'error', message: 'Oops! Something went wrong. Please try again.' });
+        }
     };
 
     return (
@@ -137,7 +164,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h4 className="text-sm font-bold text-slate-500 uppercase tracking-wider">Email</h4>
-                                <a href="mailto:nnuurcabdiwali@gmail.com" className="text-xl font-medium text-white hover:text-primary transition-colors">nnuurcabdiwali@gmail.com</a>
+                                <a href={`mailto:${contactInfo.email}`} className="text-xl font-medium text-white hover:text-primary transition-colors">{contactInfo.email}</a>
                             </div>
                         </div>
 
@@ -147,7 +174,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h4 className="text-sm font-bold text-slate-500 uppercase tracking-wider">Phone</h4>
-                                <a href="tel:+252617055988" className="text-xl font-medium text-white hover:text-primary transition-colors">+252 61 705 5988</a>
+                                <a href={`tel:${contactInfo.phone.replace(/[^0-9+]/g, '')}`} className="text-xl font-medium text-white hover:text-primary transition-colors">{contactInfo.phone}</a>
                             </div>
                         </div>
 
@@ -157,7 +184,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h4 className="text-sm font-bold text-slate-500 uppercase tracking-wider">Location</h4>
-                                <span className="text-xl font-medium text-white">Mogadishu, Somalia</span>
+                                <span className="text-xl font-medium text-white">{contactInfo.location}</span>
                             </div>
                         </div>
                     </div>
