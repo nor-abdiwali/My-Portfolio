@@ -16,7 +16,7 @@ const Login = ({ onLogin }) => {
         setError('');
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+            const apiUrl = import.meta.env.VITE_API_URL || 'https://portfolio-db-nu.vercel.app/api';
             const response = await fetch(`${apiUrl}/auth/login`, {
                 method: 'POST',
                 headers: {
