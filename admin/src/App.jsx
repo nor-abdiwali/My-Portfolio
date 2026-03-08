@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LayoutDashboard, Briefcase, Code, User, Star, Home as HomeIcon, Mail, PhoneCall, MessageSquare, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Briefcase, Code, User, Star, Home as HomeIcon, Mail, PhoneCall, MessageSquare, Menu, X, LogOut } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
+import Login from './pages/Login';
 import Projects from './pages/Projects';
 import Skills from './pages/Skills';
 import Testimonials from './pages/Testimonials';
@@ -25,7 +26,7 @@ const links = [
 ];
 
 /* ─── Sidebar ────────────────────────────── */
-const Sidebar = ({ open, onClose }) => (
+const Sidebar = ({ open, onClose, adminInfo, onLogout }) => (
   <>
     {/* Overlay (mobile only) */}
     <div className={`sidebar-overlay ${open ? 'open' : ''}`} onClick={onClose} />
@@ -80,6 +81,21 @@ const Sidebar = ({ open, onClose }) => (
       </nav>
 
       <div className="sidebar-footer">
+        {adminInfo && (
+          <div className="admin-profile" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
+            <img src={adminInfo.profilePicture || '/profile.jpg'} alt="Profile" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span style={{ color: 'var(--text)', fontSize: '0.9rem', fontWeight: '600' }}>{adminInfo.name}</span>
+              <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>Admin</span>
+            </div>
+          </div>
+        )}
+        <button onClick={onLogout} className="logout-btn" style={{ width: '100%', padding: '8px', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '6px', color: 'var(--text)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '15px', transition: 'all 0.2s' }}
+          onMouseOver={(e) => { e.currentTarget.style.background = 'rgba(255, 69, 58, 0.1)'; e.currentTarget.style.color = 'var(--danger)'; e.currentTarget.style.borderColor = 'rgba(255, 69, 58, 0.2)'; }}
+          onMouseOut={(e) => { e.currentTarget.style.background = 'var(--surface2)'; e.currentTarget.style.color = 'var(--text)'; e.currentTarget.style.borderColor = 'var(--border)'; }}
+        >
+          <LogOut size={16} /> Logout
+        </button>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>© 2025 NOOR</span>
       </div>
     </aside>
@@ -118,6 +134,14 @@ const AnimatedRoutes = () => {
 /* ─── App ────────────────────────────────── */
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [adminInfo, setAdminInfo] = useState(null);
+
+  useEffect(() => {
+    const userInfo = localStorage.getItem('adminInfo');
+    if (userInfo) {
+      setAdminInfo(JSON.parse(userInfo));
+    }
+  }, []);
 
   /* Close sidebar on resize to desktop */
   useEffect(() => {
@@ -125,6 +149,15 @@ function App() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminInfo');
+    setAdminInfo(null);
+  };
+
+  if (!adminInfo) {
+    return <Login onLogin={setAdminInfo} />;
+  }
 
   return (
     <Router>
@@ -142,7 +175,7 @@ function App() {
         </div>
 
         {/* ── Sidebar ── */}
-        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} adminInfo={adminInfo} onLogout={handleLogout} />
 
         {/* ── Main content ── */}
         <main className="admin-content">

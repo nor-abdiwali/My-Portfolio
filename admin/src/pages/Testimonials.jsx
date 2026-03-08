@@ -94,8 +94,8 @@ const Testimonials = () => {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>Testimonials</h1>
+            <div className="page-header">
+                <h1>Testimonials</h1>
                 <button className="btn" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} onClick={() => {
                     setFormData({ name: '', role: '', text: '', image: null });
                     setIsEditing(false);

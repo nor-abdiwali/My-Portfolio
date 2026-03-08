@@ -16,6 +16,7 @@ import aboutRoutes from './routes/aboutRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -57,6 +58,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/projects', projectRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/skills', skillRoutes);
 app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/home', homeRoutes);
