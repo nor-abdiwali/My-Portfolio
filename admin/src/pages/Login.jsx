@@ -28,7 +28,8 @@ const Login = ({ onLogin }) => {
             const data = await response.json();
 
             if (response.ok) {
-                localStorage.setItem('adminInfo', JSON.stringify(data));
+                // Using sessionStorage so the session clears when browser/tab is closed
+                sessionStorage.setItem('adminInfo', JSON.stringify(data));
                 onLogin(data);
             } else {
                 setError(data.message || 'Login failed');

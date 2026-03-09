@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 // Generate JWT token
 const generateToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET || 'secret123', {
-        expiresIn: '30d',
+        expiresIn: process.env.JWT_EXPIREIN || '1h',
     });
 };
 

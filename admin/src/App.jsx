@@ -137,7 +137,8 @@ function App() {
   const [adminInfo, setAdminInfo] = useState(null);
 
   useEffect(() => {
-    const userInfo = localStorage.getItem('adminInfo');
+    // Check sessionStorage instead of localStorage for automatic logout when browser is closed
+    const userInfo = sessionStorage.getItem('adminInfo');
     if (userInfo) {
       setAdminInfo(JSON.parse(userInfo));
     }
@@ -151,7 +152,7 @@ function App() {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('adminInfo');
+    sessionStorage.removeItem('adminInfo');
     setAdminInfo(null);
   };
 
