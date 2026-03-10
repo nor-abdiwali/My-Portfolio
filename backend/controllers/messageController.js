@@ -11,10 +11,19 @@ export const getMessages = async (req, res) => {
 
 export const createMessage = async (req, res) => {
     try {
-        const newMessage = new Message(req.body);
+        console.log('Received message request:', req.body);
+        const { name, email, message } = req.body;
+
+        if (!name || !email || !message) {
+            return res.status(400).json({ message: "Name, email and message are required." });
+        }
+
+        const newMessage = new Message({ name, email, message, subject: req.body.subject || '' });
         const savedMessage = await newMessage.save();
+        console.log('Message saved successfully:', savedMessage._id);
         res.status(201).json(savedMessage);
     } catch (error) {
+        console.error('Error creating message:', error);
         res.status(400).json({ message: error.message });
     }
 };

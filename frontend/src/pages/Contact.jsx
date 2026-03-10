@@ -76,12 +76,17 @@ const triggerConfetti = () => {
 };
 
 const Contact = () => {
+    const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:5000'
+        : 'https://portfolio-db-nu.vercel.app';
+
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         message: ''
     });
     const [status, setStatus] = useState({ type: '', message: '' });
+    const [loading, setLoading] = useState(false);
     const [contactInfo, setContactInfo] = useState({
         email: 'nnuurcabdiwali@gmail.com',
         phone: '+252 61 705 5988',
@@ -89,7 +94,7 @@ const Contact = () => {
     });
 
     React.useEffect(() => {
-        axios.get('https://portfolio-db-nu.vercel.app/api/contact')
+        axios.get(`${API_BASE_URL}/api/contact`)
             .then(res => {
                 if (res.data && Object.keys(res.data).length > 0) {
                     setContactInfo({
@@ -100,7 +105,7 @@ const Contact = () => {
                 }
             })
             .catch(err => console.error(err));
-    }, []);
+    }, [API_BASE_URL]);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -114,14 +119,20 @@ const Contact = () => {
             return;
         }
 
+        setLoading(true);
+        setStatus({ type: '', message: '' });
+
         try {
-            await axios.post('https://portfolio-db-nu.vercel.app/api/messages', formData);
+            await axios.post(`${API_BASE_URL}/api/messages`, formData);
             setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
             triggerConfetti();
             setFormData({ name: '', email: '', message: '' });
         } catch (error) {
             console.error('Error submitting message:', error);
-            setStatus({ type: 'error', message: 'Oops! Something went wrong. Please try again.' });
+            const errorMsg = error.response?.data?.message || 'Oops! Something went wrong. Please try again.';
+            setStatus({ type: 'error', message: errorMsg });
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -198,9 +209,9 @@ const Contact = () => {
                     viewport={{ once: true }}
                 >
                     <motion.form
-                        whileHover={{ scale: 1.02, y: -4, transition: { duration: 0.3 } }}
+                        whileHover={{ scale: 1.01, y: -2, transition: { duration: 0.3 } }}
                         onSubmit={handleSubmit}
-                        className="bg-secondary/30 p-8 rounded-3xl border border-slate-800 shadow-2xl backdrop-blur-md space-y-6 transition-all duration-300 hover:border-emerald-400/80 hover:bg-emerald-400/5 hover:shadow-emerald-500/20 cursor-pointer"
+                        className="bg-secondary/30 p-8 rounded-3xl border border-slate-800 shadow-2xl backdrop-blur-md space-y-6 transition-all duration-300 hover:border-emerald-400/80 hover:bg-emerald-400/5 hover:shadow-emerald-500/20"
                     >
                         <AnimatePresence mode="wait">
                             {status.message && (
@@ -279,11 +290,21 @@ const Contact = () => {
                                 placeholder="Briefly describe your project..."
                             ></textarea>
                         </div>
-                        <MagneticButton className="w-full">
-                            <button className="w-full bg-primary hover:bg-emerald-600 text-white font-black py-4 rounded-xl shadow-xl shadow-primary/20 transform transition-all duration-300 uppercase tracking-widest text-sm">
-                                Send Message
-                            </button>
-                        </MagneticButton>
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className={`w-full bg-primary hover:bg-emerald-600 text-white font-black py-4 rounded-xl shadow-xl shadow-primary/20 transition-all duration-300 uppercase tracking-widest text-sm flex items-center justify-center gap-2 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                        >
+                            {loading ? (
+                                <>
+                                    <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    Sending...
+                                </>
+                            ) : 'Send Message'}
+                        </button>
                     </motion.form>
                 </motion.div>
             </div>
